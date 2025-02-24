@@ -21,32 +21,44 @@ struct SettingsView: View {
     @State private var showingNotificationTypes = false
     
     var body: some View {
-        Form {
-            Section(header: Text("Persönliche Einstellungen")) {
-                TextField("Benutzername", text: $userName)
-                TextField("E-Mail Adresse", text: $userEmail)
-                DatePicker("Geburtsdatum", selection: $birthDate)
-                TextField("Standort", text: $location)
-            }
-            
-            Section(header: Text("App-Einstellungen")) {
-                Picker("Sprache", selection: $appLanguage) {
-                    Text("Deutsch").tag("Deutsch")
-                    Text("Englisch").tag("Englisch")
-                    Text("Spanisch").tag("Spanisch")
+        NavigationStack {
+            Form {
+                Section(header: Text("Persönliche Einstellungen")) {
+                    TextField("Benutzername", text: $userName)
+                    TextField("E-Mail Adresse", text: $userEmail)
+                    DatePicker("Geburtsdatum", selection: $birthDate)
+                    TextField("Standort", text: $location)
                 }
-                Toggle("Dunkelmodus", isOn: $darkModeEnabled)
-                Slider(value: $fontSize, in: 0.5...2.0, step: 0.1) {
-                    Text("Schriftgröße")
+                
+                Section(header: Text("App-Einstellungen")) {
+                    Picker("Sprache", selection: $appLanguage) {
+                        Text("Deutsch").tag("Deutsch")
+                        Text("Englisch").tag("Englisch")
+                        Text("Spanisch").tag("Spanisch")
+                    }
+                    Toggle("Dunkelmodus", isOn: $darkModeEnabled)
+                    Slider(value: $fontSize, in: 0.5...2.0, step: 0.1) {
+                        Text("Schriftgröße")
+                    }
+                    Text("Aktuelle Schriftgröße: \(fontSize, specifier: "%.1f")")
+                        .font(.system(size: 14))
                 }
-                Text("Aktuelle Schriftgröße: \(fontSize, specifier: "%.1f")")
-                    .font(.system(size: 14))
+                
+                Section(header: Text("Benachrichtigungen")) {
+                    Toggle("Benachrichtigungen aktivieren", isOn: $notificationsEnabled)
+                    Button("Benachrichtigungsart auswählen") {
+                        showingNotificationTypes = true
+                    }
+                }
             }
+            .navigationTitle("Einstellungen")
+            .sheet(isPresented: $showingNotificationTypes) {
+                NotificationTypeSelectionView()
+            }
+            .preferredColorScheme(darkModeEnabled ? .dark : .light)
         }
-        .navigationTitle("Einstellungen")
     }
 }
-
 #Preview {
     SettingsView()
 }
