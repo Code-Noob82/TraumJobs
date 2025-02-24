@@ -1,12 +1,15 @@
 import SwiftUI
 
 struct ContentView: View {
+    @AppStorage("username") private var userName: String = ""
+    
     var body: some View {
         VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+            TextField("Benutzernamen eingeben", text: $userName)
+                .padding()
+                .textFieldStyle(RoundedBorderTextFieldStyle())
+            
+            Text("Hallo, \(userName)")
         }
         .padding()
     }
