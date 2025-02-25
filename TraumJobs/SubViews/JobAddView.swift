@@ -41,7 +41,7 @@ struct JobAddView: View {
                         Button("Speichern") {
                             if !newJobTitle.isEmpty {
                                 withAnimation(.easeIn) {
-                                    let newJob = Job(title: newJobTitle, details: newJobDetails, salary: newJobSalary!)
+                                    let newJob = Job(title: newJobTitle, details: newJobDetails, salary: newJobSalary ?? 0.0)
                                     modelContext.insert(newJob)
                                     newJobAddSheet = false
                                     newJobTitle = ""
