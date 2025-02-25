@@ -9,7 +9,7 @@ struct ContentView: View {
         if isLoggedIn {
             TabView(selection: $selectedTabIndex) {
                 Tab("Jobs", systemImage: "list.bullet", value: 0) {
-                    JobListView() //PlatzhalterView
+                    JobAddView()
                 }
                 
                 Tab("Einstellungen", systemImage: "gear", value: 1) {
