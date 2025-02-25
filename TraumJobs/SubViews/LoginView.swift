@@ -27,10 +27,9 @@ struct LoginView: View {
 
             Button("Anmelden") {
                 // Hier Logik für die Anmeldung einfügen
-                if userName == "Test" && passWord == "password" { // Ersetze mit deiner Anmelde-Logik
+                if userName == "Test" && passWord == "password" {
                     isLoggedIn = true
                 } else {
-                    // Fehlerbehandlung
                     print("Anmeldung fehlgeschlagen")
                 }
             }

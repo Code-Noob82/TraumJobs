@@ -44,6 +44,9 @@ struct JobAddView: View {
                                     let newJob = Job(title: newJobTitle, details: newJobDetails, salary: newJobSalary!)
                                     modelContext.insert(newJob)
                                     newJobAddSheet = false
+                                    newJobTitle = ""
+                                    newJobDetails = ""
+                                    newJobSalary = nil
                                 }
                             }
                         }

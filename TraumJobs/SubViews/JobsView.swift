@@ -19,7 +19,7 @@ struct JobsView: View {
                     Text(job.title)
                         .font(.headline)
                     Text(job.details)
-                    Text(job.salary, format: .currency(code: "EUR"))
+                    Text("\(String(format: "%.2f", job.salary) + " €")")
                 }
             }
             .navigationTitle("Jobs")
