@@ -6,20 +6,20 @@ struct ContentView: View {
     @State private var selectedTabIndex: Int = 0
     
     var body: some View {
-        if isLoggedIn {
-            TabView(selection: $selectedTabIndex) {
-                Tab("Jobs", systemImage: "list.bullet", value: 0) {
-                    JobAddView()
-                }
-                
-                Tab("Einstellungen", systemImage: "gear", value: 1) {
-                    SettingsView()
-                }
+        TabView(selection: $selectedTabIndex) {
+            Tab("Jobs", systemImage: "list.bullet", value: 0) {
+                JobAddView()
             }
-            .padding()
-        } else {
-            LoginView(isLoggedIn: $isLoggedIn)
+            
+            Tab("Favoriten", systemImage: "star.fill", value: 1) {
+                JobsFavoriteView()
+            }
+            
+            Tab("Einstellungen", systemImage: "gear", value: 2) {
+                SettingsView()
+            }
         }
+        .padding()
     }
 }
 

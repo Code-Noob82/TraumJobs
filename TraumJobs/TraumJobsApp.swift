@@ -6,11 +6,7 @@ struct TraumJobsApp: App {
     
     var body: some Scene {
         WindowGroup {
-            if isLoggedIn {
-                ContentView().modelContainer(for: Job.self)
-            } else {
-                LoginView(isLoggedIn: $isLoggedIn)
-            }
+           ContentView().modelContainer(for: Job.self)
         }
     }
 }

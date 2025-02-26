@@ -12,7 +12,6 @@ struct JobDetailView: View {
     @Bindable var job: Job
 
     var body: some View {
-        NavigationStack {
             VStack(alignment: .leading) {
                 Text(job.title)
                     .font(.title)
@@ -39,7 +38,6 @@ struct JobDetailView: View {
                     }
                 }
             }
-        }
     }
 }
 
