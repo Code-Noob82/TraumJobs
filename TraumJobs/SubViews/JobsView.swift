@@ -46,6 +46,11 @@ struct JobsView: View {
                         }
                     }
                 }
+                .swipeActions(edge: .trailing) {
+                    Button("Löschen", role: .destructive) {
+                        modelContext.delete(job)
+                    }
+                }
             }
             .listRowSeparator(.hidden)
             .listRowBackground(Color.clear)
