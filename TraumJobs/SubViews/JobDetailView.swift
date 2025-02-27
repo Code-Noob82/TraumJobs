@@ -9,9 +9,12 @@ import SwiftUI
 import SwiftData
 
 struct JobDetailView: View {
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.dismiss) var dismiss
     @Bindable var job: Job
 
     var body: some View {
+        NavigationStack {
             VStack(alignment: .leading) {
                 Text(job.title)
                     .font(.title)
@@ -20,23 +23,31 @@ struct JobDetailView: View {
                     Text("Gehalt: \(salary, format: .currency(code: "EUR"))")
                 }
                 Toggle("Favorit", isOn: $job.isFavorite)
-
+                
                 Text("Skills:")
                     .font(.headline)
                 ForEach(job.skills) { skill in
                     Text(skill.name)
                 }
-
+                Button("Job löschen", systemImage: "trash", role: .destructive) {
+                    modelContext.delete(job)
+                    dismiss()
+                }
+                .padding(.top)
                 Spacer()
             }
             .padding()
             .navigationTitle(job.title)
+            .presentationDetents([.medium])
+            .presentationDragIndicator(.visible)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Fertig") {
+                        dismiss()
                     }
                 }
             }
+        }
     }
 }
 
