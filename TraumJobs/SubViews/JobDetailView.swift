@@ -34,7 +34,6 @@ struct JobDetailView: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Fertig") {
-                        // Sheet schließen (wird automatisch gemacht)
                     }
                 }
             }

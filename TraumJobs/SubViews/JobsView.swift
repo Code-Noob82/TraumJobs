@@ -10,7 +10,7 @@ import SwiftData
 
 struct JobsView: View {
     @Environment(\.modelContext) private var modelContext
-    @Query private var jobs: [Job]
+    @Query(sort: \Job.title, order: .forward) private var jobs: [Job]
     @State private var selectedJob: Job?
     
     var body: some View {

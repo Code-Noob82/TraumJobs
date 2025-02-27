@@ -10,12 +10,12 @@ import SwiftData
 
 struct JobsFavoriteView: View {
     @Environment(\.modelContext) private var modelContext
-    @Query(filter: #Predicate<Job> { $0.isFavorite }) private var favoriteJobs: [Job]
+    @Query(filter: #Predicate<Job> { $0.isFavorite }, sort: \Job.title, order: .forward) private var favoriteJobs: [Job]
 
     var body: some View {
             List {
                 ForEach(favoriteJobs) { job in
-                    NavigationLink(destination: JobDetailView(job: job)) { // NavigationLink zur Detailansicht
+                    NavigationLink(destination: JobDetailView(job: job)) {
                         VStack(alignment: .leading) {
                             Text(job.title)
                                 .font(.headline)

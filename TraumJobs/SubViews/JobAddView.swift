@@ -29,7 +29,6 @@ struct JobAddView: View {
             }
             .sheet(isPresented: $newJobAddSheet) {
                 Form {
-                    
                     Section(header: Text("Jobinformationen")) {
                         TextField("Jobtitel", text: $newJobTitle)
                         TextField("Beschreibung", text: $newJobDetails)
