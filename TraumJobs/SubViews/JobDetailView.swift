@@ -32,13 +32,19 @@ struct JobDetailView: View {
                                 .foregroundStyle(.purple)
                         }
                     }
-                    HStack {
-//                        ForEach(job.skill) { skill in
-//                            Text(skill.name)
-//                                .padding(8)
-//                                .background(Color.gray.opacity(0.2))
-//                                .cornerRadius(8)
-//                        }
+                    
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 12) {
+                            ForEach(job.skill) { skill in
+                                Text(skill.title)
+                                    .font(.headline)
+                                    .padding(.vertical, 8)
+                                    .padding(.horizontal, 16)
+                                    .background(.blue)
+                                    .foregroundStyle(.white)
+                                    .clipShape(Capsule())
+                            }
+                        }
                     }
                     Button("Job löschen", systemImage: "trash", role: .destructive) {
                         modelContext.delete(job)
