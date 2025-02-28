@@ -15,7 +15,11 @@ struct NavigationView: View {
                 JobsFavoriteView()
             }
             
-            Tab("Einstellungen", systemImage: "gear", value: 2) {
+            Tab("Skills", systemImage: "graduationcap.fill", value: 2) {
+                SkillsAddView()
+            }
+            
+            Tab("Einstellungen", systemImage: "gear", value: 3) {
                 SettingsView()
             }
         }
