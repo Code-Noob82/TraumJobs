@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct ContentView: View {
+struct NavigationView: View {
     //    @AppStorage("username") private var userName: String = ""
     @State private var isLoggedIn = false
     @State private var selectedTabIndex: Int = 0
@@ -24,5 +24,5 @@ struct ContentView: View {
 }
 
 #Preview {
-    ContentView()
+    NavigationView()
 }

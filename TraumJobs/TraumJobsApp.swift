@@ -6,7 +6,7 @@ struct TraumJobsApp: App {
     
     var body: some Scene {
         WindowGroup {
-           ContentView().modelContainer(for: Job.self)
+           NavigationView().modelContainer(for: Job.self)
         }
     }
 }

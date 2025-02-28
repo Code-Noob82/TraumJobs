@@ -9,8 +9,11 @@ import SwiftUI
 import SwiftData
 
 struct JobAddView: View {
-    @Query private var jobs: [Job]
+
     @Environment(\.modelContext) private var modelContext
+    
+    @Query(sort: \Job.title, order: .forward) private var job: [Job]
+    
     @State private var newJobAddSheet = false
     @State private var newJobTitle = ""
     @State private var newJobDetails = ""

@@ -10,9 +10,13 @@ import SwiftData
 
 @Model
 class Skill {
-    var name: String
+    var id: UUID
+    var title: String
+    var job: [Job]
     
-    init(name: String) {
-        self.name = name
+    init(title: String) {
+        self.id = UUID()
+        self.title = title
+        self.job = []
     }
 }

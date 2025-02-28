@@ -10,19 +10,20 @@ import SwiftData
 
 @Model
 class Job: Identifiable {
-    var id = UUID()
+    var id: UUID
     var title: String
     var details: String
     var salary: Double?
     var isFavorite: Bool
-    @Relationship(deleteRule: .cascade) var skills: [Skill] = []
     
-    init(title: String, details: String, salary: Double?, isFavorite: Bool = false, skills: [Skill] = []) {
+    @Relationship(inverse: \Skill.job) var skill: [Skill]
+    
+    init(title: String, details: String, salary: Double?, isFavorite: Bool = false, skill: [Skill] = []) {
         self.id = UUID()
         self.title = title
         self.details = details
         self.salary = salary
         self.isFavorite = isFavorite
-        self.skills = skills
+        self.skill = skill
     }
 }

@@ -14,7 +14,7 @@ struct NotificationTypeSelectionView: View {
     @State private var personalRecommendationsEnabled = false
     
     var body: some View {
-        NavigationView {
+        NavigationStack {
             Form {
                 Section(header: Text("Benachrichtigungseinstellungen")) {
                     Toggle("App-Updates", isOn: $appUpdatesEnabled)
