@@ -9,26 +9,23 @@ import SwiftUI
 import SwiftData
 
 struct JobAddView: View {
-
+    
     @Environment(\.modelContext) private var modelContext
     
     @Query(sort: \Job.title, order: .forward) private var job: [Job]
+    @Query private var skills: [Skill]
     
     @State private var newJobAddSheet = false
     @State private var newJobTitle = ""
     @State private var newJobDetails = ""
     @State private var newJobSalary: Double? = nil
+    @State private var selectedSkills: [Skill] = []
     
     var body: some View {
         NavigationStack {
             VStack {
                 JobsView()
                 Spacer()
-            }
-            .toolbar {
-                Button("Hinzufügen", systemImage: "plus") {
-                    newJobAddSheet = true
-                }
             }
             .sheet(isPresented: $newJobAddSheet) {
                 Form {
@@ -38,30 +35,41 @@ struct JobAddView: View {
                         TextField("Gehalt", value: $newJobSalary, formatter: NumberFormatter())
                             .keyboardType(.decimalPad)
                     }
-                    
-                    Section {
-                        Button("Speichern") {
-                            if !newJobTitle.isEmpty {
-                                withAnimation(.easeIn) {
-                                    let newJob = Job(title: newJobTitle, details: newJobDetails, salary: newJobSalary ?? 0.0)
-                                    modelContext.insert(newJob)
-                                    newJobAddSheet = false
-                                    newJobTitle = ""
-                                    newJobDetails = ""
-                                    newJobSalary = nil
-                                }
-                            }
+                    Section("Skill(s) auswählen") {
+                        List(skills, selection: $selectedSkills) { skill in
+                            Text(skill.title)
                         }
+                        .listStyle(.insetGrouped)
+                        .environment(\.editMode, .constant(.active))
                     }
+                    .navigationTitle("Neuen Job hinzufügen")
+                    .toolbar{
+                        Button(action: saveJob) {
+                            Label("Speichern", systemImage: "square.and.arrow.up")
+                                newJobAddSheet = true
+                            }
+                        
+                    }
+                    .presentationDetents([.medium])
+                    .presentationDragIndicator(.visible)
                 }
-                .navigationTitle("Neuen Job hinzufügen")
-                .presentationDetents([.medium])
-                .presentationDragIndicator(.visible)
+            }
+        }
+    }
+    private func saveJob() {
+        if !newJobTitle.isEmpty {
+            withAnimation(.easeIn) {
+                let newJob = Job(title: newJobTitle, details: newJobDetails, salary: newJobSalary ?? 0.0, skill: selectedSkills)
+                modelContext.insert(newJob)
+                newJobAddSheet = false
+                newJobTitle = ""
+                newJobDetails = ""
+                newJobSalary = nil
+                selectedSkills = []
             }
         }
     }
 }
-
 #Preview {
     JobAddView()
         .modelContainer(for: [Job.self], inMemory: true)
